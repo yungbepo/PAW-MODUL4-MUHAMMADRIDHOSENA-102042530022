@@ -22,7 +22,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
-        "role",
+        'role',
         // TODO 1: Tambahkan kolom 'role' pada properti $fillable
     ];
     
@@ -32,7 +32,6 @@ class User extends Authenticatable
     }
 
     // TODO 1: Tambahkan method relasi peminjaman() (One-to-Many ke model Peminjaman)
-
 
     /**
      * The attributes that should be hidden for serialization.
