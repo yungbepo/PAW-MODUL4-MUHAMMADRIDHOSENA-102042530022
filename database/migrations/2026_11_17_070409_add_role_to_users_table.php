@@ -11,8 +11,12 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('users', function (Blueprint $table) {
-            $table->enum('role', ['admin', 'mahasiswa'])->default('mahasiswa') ->after('email');
+        $exists = Schema::hasColumn('users', 'role');
+
+        Schema::table('users', function (Blueprint $table) use ($exists) {
+            $column = $table->enum('role', ['admin', 'mahasiswa'])->default('mahasiswa');
+
+            $exists ? $column->change() : $column->after('email');
         });
     }
 
